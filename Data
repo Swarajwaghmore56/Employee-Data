@@ -1,0 +1,59 @@
+class EmployeeManager {
+    constructor() {
+        this.employees = [];
+    }
+
+    // Add employee
+    addEmployee(id, name, salary) {
+        this.employees.push({ id, name, salary });
+        console.log("Employee Added");
+    }
+
+    // Insert employee at specific position
+    insertEmployee(index, id, name, salary) {
+        this.employees.splice(index, 0, { id, name, salary });
+        console.log("Employee Inserted at position " + index);
+    }
+
+    // Update employee
+    updateEmployee(id, newName, newSalary) {
+        let emp = this.employees.find(e => e.id === id);
+        if (emp) {
+            emp.name = newName;
+            emp.salary = newSalary;
+            console.log("Employee Updated");
+        } else {
+            console.log("Employee Not Found");
+        }
+    }
+
+    // Delete employee
+    deleteEmployee(id) {
+        let index = this.employees.findIndex(e => e.id === id);
+        if (index !== -1) {
+            this.employees.splice(index, 1);
+            console.log("Employee Deleted");
+        } else {
+            console.log("Employee Not Found");
+        }
+    }
+
+    // Display all employees
+    displayEmployees() {
+        console.log(this.employees);
+    }
+}
+
+// Usage
+let emp = new EmployeeManager();
+
+emp.addEmployee(1, "Swaraj", 25000);
+emp.addEmployee(2, "Rahul", 30000);
+
+emp.insertEmployee(1, 3, "Amit", 28000);
+
+emp.updateEmployee(2, "Rahul Sharma", 35000);
+
+emp.deleteEmployee(1);
+
+emp.displayEmployees();
